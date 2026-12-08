@@ -76,7 +76,7 @@ const today=()=>{const d=new Date(),offset=d.getTimezoneOffset();return new Date
 const uid=()=>Math.random().toString(36).slice(2,7).toUpperCase()+Date.now().toString(36).slice(-4).toUpperCase();
 const money=n=>'₹'+(Number(n||0)).toLocaleString('en-IN',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const defaults={patients:[],appointments:[],visits:[],admissions:[],staff:[],prescriptions:[],lab:[],radiology:[],pharmacy:[],billing:[],inventory:[],insurance:[],vitals:[],discharges:[],expenses:[],cashClosings:[],suppliers:[],purchases:[]};
+const defaults={patients:[],appointments:[],visits:[],admissions:[],staff:[],prescriptions:[],lab:[],radiology:[],pharmacy:[],billing:[],inventory:[],insurance:[],vitals:[],discharges:[],expenses:[],cashClosings:[],suppliers:[],purchases:[],nursing:[],emergency:[],ot:[],maternity:[],vaccinations:[],birthDeath:[],housekeeping:[],maintenance:[],ambulance:[],diet:[],attendance:[],equipment:[],users:[],reminders:[],certificates:[],auditLogs:[]};
 const CRYPTO_ITERATIONS=310000;
 let store=structuredClone(defaults),page='dashboard',editing=null,searchTerm='',pendingPatientId=null,pendingAppointmentDate='',calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),encryptionKey=null,activeSalt=null,saveQueue=Promise.resolve(),legacyData=null,authMode='setup',lockedEnvelope=null;
 const bytesToBase64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
