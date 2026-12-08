@@ -20,6 +20,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 All records are saved in this browser's `localStorage` under `hospital_hms_v1`, encrypted at rest with AES-256-GCM. A PBKDF2-SHA-256 key is derived from a passphrase on each unlock; the passphrase is never stored. Existing plaintext local records are migrated to encrypted storage when a passphrase is first created. Records do not synchronize between devices or browser profiles. JSON exports and CSV exports are plaintext files: store them securely and delete them when no longer needed.
 
 ## Modules
+- Laboratory sample and result tracking, batch-level inventory, operating expenses and daily cash closing
 
 - Patient registry with generated UHIDs and a unified patient chart
 - Appointments, OPD encounters and IPD admissions
@@ -85,3 +86,15 @@ The interface uses a responsive layout and a 60-30-10 palette: light neutral sur
 - **Print documents:** print-friendly patient chart and discharge summary layouts with signature areas.
 
 Older encrypted local datasets and older encrypted full backups are normalized with empty arrays for the newly added modules during unlock/import. The application remains static and browser-local; these additions do not provide multi-user synchronization or production clinical access controls.
+
+
+## Phase 2 operations
+
+- **Laboratory workflow:** capture priority, specimen type, sample/accession ID, collection date, assigned technician, result flag and processing status.
+- **Inventory batches:** track SKU, batch/lot number, supplier, purchase date, unit purchase cost, quantity, reorder level and expiry per stock record.
+- **Expiry awareness:** the overview counts stock batches expiring within the next 30 days. Inventory records retain their own batch and expiry details.
+- **Operating expenses:** record dated expenses by category, payee, amount, payment method and receipt/reference.
+- **Daily cash closing:** review recorded bill collections by payment method, cash expenses, opening float, expected drawer balance and physical cash count. The app calculates the variance and supports a print-friendly closing sheet.
+- **Backup compatibility:** older encrypted datasets and backups are normalized with empty arrays for new operational modules.
+
+Cash reconciliation is based on payment amounts recorded against the bill date and expenses recorded against their expense date. It is a local operational aid, not a bank integration or accounting ledger. The app remains static and browser-local.
