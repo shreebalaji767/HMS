@@ -74,6 +74,13 @@ Older encrypted datasets are normalized with empty arrays for new modules on unl
 Do not treat these additions as production clinical security controls. Do not enter real patient-identifiable or sensitive clinical information until a properly secured, independently reviewed and legally compliant clinical system is in place.
 
 
+## Data integrity and safer recovery
+
+- The administrator-only Data integrity workspace scans module records for missing or duplicate record IDs, broken relation references, and suspicious negative or non-numeric values. Findings are shown as errors or warnings; the scanner never silently edits or deletes records.
+- Encrypted backup imports reject unsupported encryption metadata, files larger than 50 MB, malformed records, missing/duplicate record IDs, and modules exceeding 100,000 records. Exports above the same 50 MB plaintext safety threshold are stopped with guidance to export a smaller module.
+- Clearing local records retains a local audit entry describing the reset. Local role changes are also recorded in the encrypted audit history.
+- These checks improve local consistency and recovery hygiene; they are not a tamper-proof audit system, clinical validation, or a security boundary.
+
 ## Automated browser verification
 
 The `.github/workflows/browser-tests.yml` workflow runs a headless Chromium smoke suite on pushes and pull requests targeting `main`. Playwright is installed temporarily inside the GitHub Actions runner for testing only; it is not a runtime dependency and does not change the static deployment.
