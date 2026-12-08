@@ -1,6 +1,6 @@
 # HMS — Clinical Operations
 
-A standalone, responsive hospital workflow prototype delivered as a static website.
+A standalone, responsive hospital workflow prototype delivered as a static website, with an in-browser JavaScript Mock API.
 
 ## Run
 
@@ -18,6 +18,13 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 ## Storage
 
 All records are saved in this browser's `localStorage` under `hospital_hms_v1`, encrypted at rest with AES-256-GCM. A PBKDF2-SHA-256 key is derived from a passphrase on each unlock; the passphrase is never stored. Existing plaintext local records are migrated to encrypted storage when a passphrase is first created. Records do not synchronize between devices or browser profiles. Full backups and per-module CSV extracts are encrypted before download as `.hmsx` files. The passphrase is required to decrypt them and is never included in an export.
+
+## JavaScript Mock API
+
+- `mock-api.js` provides an in-browser REST-style API simulator. The HMS save pipeline writes the complete validated application dataset through `PUT /api/data` before the encrypted LocalStorage envelope is updated.
+- Supported routes: `GET /api/health`, `GET /api/data`, `PUT /api/data`, `GET /api/:module`, `POST /api/:module`, `PUT /api/:module/:id`, and `DELETE /api/:module/:id`.
+- API calls return JSON-shaped responses and HTTP-like status codes. The API holds a cloned dataset in JavaScript memory for the current page session; after reload, HMS unlocks the existing encrypted LocalStorage data and rehydrates the mock API.
+- This is a development/testing adapter only. It is not a network server, has no real HTTP listener, authentication, authorization, database or multi-device synchronization. Browser storage remains the persistent encrypted store.
 
 ## Modules
 - Supplier registry, purchase records, batch-level stock receiving and six-month financial analytics
@@ -42,7 +49,7 @@ All records are saved in this browser's `localStorage` under `hospital_hms_v1`, 
 
 ## Important safety notice
 
-This is a local static prototype, not a production clinical information system. Although local records are encrypted at rest, this static prototype does not provide secure multi-user permissions, centralized audit controls, secure backups or server-side access control. Decrypted records exist in browser memory while unlocked. A lost passphrase cannot be recovered. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
+This is a local static prototype with an in-browser Mock API, not a production clinical information system. Although local records are encrypted at rest, this static prototype does not provide secure multi-user permissions, centralized audit controls, secure backups or server-side access control. Decrypted records exist in browser memory while unlocked. A lost passphrase cannot be recovered. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
 
 ## Design
 
