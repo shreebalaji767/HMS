@@ -298,7 +298,7 @@ document.getElementById('lockNow').addEventListener('click',lockWorkspace);reset
 startSecureSession().catch(error=>{document.getElementById('authOverlay').hidden=false;document.getElementById('authError').textContent=error.message||'Could not initialize encrypted storage.';});
 window.HMSApp={get store(){return store},get defaults(){return defaults},get schemas(){return schemas},get labels(){return labels},get encryptionKey(){return encryptionKey},get activeSalt(){return activeSalt},get page(){return page},setPage(value){page=value;searchTerm='';render()},render,save,addRecord,openForm,exportCsv,printDocument,today,money,esc,encryptPayload,decryptEnvelope,normalizeData,validateBackupData,toast,replaceStore(data){store=normalizeData(data)},get searchTerm(){return searchTerm},set searchTerm(v){searchTerm=v}};
 })();
-<script src="./advanced-features.js"></script>
 </script>
+<script src="./advanced-features.js"></script>
 </body>
 </html>
