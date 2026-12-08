@@ -76,6 +76,10 @@ try {
   assert.ok(!JSON.stringify(storedPatient).includes('Browser Test patients'), 'Patient name must not appear in plaintext encrypted payload');
   const backup = await page.evaluate(()=>JSON.parse(localStorage.getItem('hospital_hms_auto_backup_v1')));
   assert.equal(backup.envelope.format, 'HMS-AUTO-ENCRYPTED-BACKUP', 'Automatic backup must be encrypted');
+  const migration=await page.evaluate(()=>{const d=window.HMSApp.normalizeData({patients:[]});return Object.entries(d).every(([k,v])=>Array.isArray(v))&&['nursing','emergency','ot','maternity','vaccinations','birthDeath','housekeeping','maintenance','ambulance','diet','attendance','equipment','users','reminders','certificates','auditLogs'].every(k=>Array.isArray(d[k]))});
+  assert.equal(migration,true,'Legacy dataset normalization should add all new module arrays');
+  const apiCrud=await page.evaluate(async()=>{const c=await HMSMockAPI.request('POST','/api/equipment',{id:'API-TEST-1',name:'API Test'});const g=await HMSMockAPI.request('GET','/api/equipment/API-TEST-1');const u=await HMSMockAPI.request('PUT','/api/equipment/API-TEST-1',{name:'API Updated'});const d=await HMSMockAPI.request('DELETE','/api/equipment/API-TEST-1');return [c.status,g.status,u.status,d.status]});
+  assert.deepEqual(apiCrud,[201,200,200,200],'Mock API record CRUD routes should work');
 
   await createRecord('staff', false);
   const advancedModules = ['nursing','emergency','ot','maternity','vaccinations','birthDeath','housekeeping','maintenance','ambulance','diet','attendance','equipment','users','reminders','certificates'];
