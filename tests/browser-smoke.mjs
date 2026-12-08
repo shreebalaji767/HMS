@@ -151,6 +151,7 @@ try {
   assert.ok((await page.locator('#content h1').innerText()).includes('Hospital overview'), 'The Nurse workflow must not open OT management');
 
   await page.reload({waitUntil:'networkidle'});
+  await page.locator('#launchWorkspace').click();
   await page.locator('#authTitle').waitFor();
   assert.ok((await page.locator('#authTitle').innerText()).includes('Unlock'), 'Reload should require passphrase unlock');
   await page.locator('#authPassword').fill(passphrase);
