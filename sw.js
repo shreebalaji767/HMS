@@ -1,4 +1,4 @@
-const CACHE_NAME = "hms-static-v5";
+const CACHE_NAME = "hms-static-v6";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./hms-logo.svg"]
   .map(path => new URL(path, self.registration.scope).href);
 
