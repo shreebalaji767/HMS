@@ -47,6 +47,31 @@ All records are saved in this browser's `localStorage` under `hospital_hms_v1`, 
 - Bill payment status is calculated from billed and paid amounts.
 - Pharmacy dispensing checks matching inventory stock and reduces available quantity when a matching item exists.
 
+
+## Advanced static modules (schema version 5)
+
+The optional `advanced-features.js` bundle adds these browser-local modules without a build step or external dependency:
+
+- Nursing management, emergency triage, OT scheduling, maternity and delivery, vaccination, and birth/death register.
+- Housekeeping, maintenance, ambulance, diet and meals, staff attendance, and equipment asset register.
+- Local role profiles, audit history, reminders, and medical certificate records.
+- Global search across modules, advanced operational analytics, and a date-filtered custom report builder.
+- Print-ready medical certificates and reports using the browser print dialog (choose Save as PDF).
+
+Older encrypted datasets are normalized with empty arrays for new modules on unlock/import. The Mock API validates and exposes the expanded module list. The service-worker cache is versioned to v12.
+
+### Local role controls, audit and recovery limitations
+
+- Role selection applies client-side navigation and workflow restrictions. It is a convenience control, **not authentication or a security boundary**; a person with browser access can bypass it.
+- Audit entries record local create, update, delete and restore events. They are stored in the same encrypted editable dataset and are **not tamper-evident**.
+- An automatic daily AES-GCM encrypted snapshot with a SHA-256 integrity digest is stored in a separate LocalStorage key. Settings supports integrity verification and recovery from that latest snapshot.
+- Automatic snapshots remain on the same device/browser profile. They do not protect against device loss, browser profile deletion, storage corruption or ransomware. Download encrypted backups and store copies separately.
+- In-app reminders are evaluated while HMS is open. Browser notifications require permission and may not run while the app is closed or suspended.
+- Custom reports and certificates use browser printing; choose **Save as PDF**. No PDF service or paid library is used.
+- The static app has no server-enforced roles, independent user accounts, central audit trail, background scheduler or multi-device synchronization.
+
+Do not treat these additions as production clinical security controls. Do not enter real patient-identifiable or sensitive clinical information until a properly secured, independently reviewed and legally compliant clinical system is in place.
+
 ## Important safety notice
 
 This is a local static prototype with an in-browser Mock API, not a production clinical information system. Although local records are encrypted at rest, this static prototype does not provide secure multi-user permissions, centralized audit controls, secure backups or server-side access control. Decrypted records exist in browser memory while unlocked. A lost passphrase cannot be recovered. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
