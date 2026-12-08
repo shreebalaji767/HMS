@@ -145,6 +145,20 @@ try {
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth);
   assert.equal(overflow,false,'Mobile viewport must not have horizontal page overflow');
 
+  const swReady=await page.evaluate(async()=>{if(!('serviceWorker'in navigator))return false;await navigator.serviceWorker.ready;return !!navigator.serviceWorker.controller});
+  assert.equal(swReady,true,'PWA service worker should control the app after reload');
+  await page.context().setOffline(true);
+  await page.reload({waitUntil:'networkidle'});
+  assert.equal(await page.locator('#landing').isVisible(),true,'Offline reload should show cached landing page');
+  await page.locator('#launchWorkspace').click();
+  await page.locator('#authOverlay:not([hidden])').waitFor();
+  await page.locator('#authPassword').fill(passphrase);
+  await page.locator('#authSubmit').click();
+  await page.locator('#authOverlay').waitFor({state:'hidden',timeout:30000});
+  await openModule('patients',false);
+  assert.ok((await page.locator('#content').innerText()).includes('Browser Test patients'),'Encrypted patient data should open offline');
+  await page.context().setOffline(false);
+
   assert.deepEqual(errors, [], 'No uncaught browser or console errors');
   console.log('PASS: landing, AES-encrypted persistence, 17 record workflows, global search, analytics, reports, reminders, audit, security tests, backup verify/recovery, reload unlock, logo navigation and mobile layout.');
 } catch (error) {
