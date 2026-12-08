@@ -19,7 +19,7 @@ async function openModule(key, advanced = true) {
 }
 async function createRecord(key, advanced = true) {
   await openModule(key, advanced);
-  await page.locator('#content button[data-action="add:' + key + '"]').click();
+  await page.locator('#content button[data-action="add:' + key + '"], #content button[data-adv-action="add:' + key + '"]').click();
   await page.locator('#recordForm').waitFor();
   const fields = page.locator('#formFields input, #formFields select, #formFields textarea');
   const n = await fields.count();
