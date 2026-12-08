@@ -8,7 +8,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 
 ## Branding and installable app
 
-- The original `hms-logo.svg` is used in the app and as the scalable favicon. A matching root-level `favicon.ico` is also provided for browsers and tools that request the conventional `/favicon.ico` path.
+- The original `hms-logo.svg` is used in the app and as the scalable favicon. The page declares the SVG directly so project-site deployments resolve it relative to the published app path.
 - `manifest.webmanifest` defines the installable HMS app identity and standalone display mode.
 - `sw.js` caches the static app shell and provides an offline fallback after the first successful load. The app requires HTTPS (for example, GitHub Pages) or localhost for service-worker installation.
 - The site always opens on the landing page, including after a browser refresh or a new visit. Refresh reloads the current document normally; it does not remember or force the workspace view.
@@ -45,3 +45,12 @@ This is a local static prototype, not a production clinical information system. 
 ## Design
 
 The interface uses a responsive layout and a 60-30-10 palette: light neutral surfaces, deep navy structure, and teal accents. No external images or runtime dependencies are used.
+
+
+## Data reliability improvements
+
+- Dates are generated in the device's local timezone to avoid UTC date shifts.
+- Saves report browser storage failures instead of silently appearing successful.
+- JSON backups include a version and timezone marker; imports validate module arrays, record shapes and duplicate IDs before replacing local data.
+- CSV exports neutralize spreadsheet formula prefixes in exported values.
+- HMS remains a static, browser-local prototype. Do not enter real patient-identifiable or sensitive clinical data.
