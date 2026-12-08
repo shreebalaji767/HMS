@@ -1,0 +1,46 @@
+name: HMS browser tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install temporary browser test runner
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start static HMS server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/hms-http.log 2>&1 &
+          echo $! > /tmp/hms-http.pid
+          for i in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/hms-http.log
+          exit 1
+      - name: Run browser workflow tests
+        run: node tests/browser-smoke.mjs
+      - name: Upload failure screenshot
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hms-browser-failure
+          path: hms-browser-failure.png
+          if-no-files-found: ignore
