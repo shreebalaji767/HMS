@@ -58,7 +58,7 @@ The optional `advanced-features.js` bundle adds these browser-local modules with
 - Global search across modules, advanced operational analytics, and a date-filtered custom report builder.
 - Print-ready medical certificates and reports using the browser print dialog (choose Save as PDF).
 
-Older encrypted datasets are normalized with empty arrays for new modules on unlock/import. The Mock API validates and exposes the expanded module list. The service-worker cache is versioned to v12.
+Older encrypted datasets are normalized with empty arrays for new modules on unlock/import. The Mock API validates and exposes the expanded module list. The service-worker cache is versioned to v14.
 
 ### Local role controls, audit and recovery limitations
 
