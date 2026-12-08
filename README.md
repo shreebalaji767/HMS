@@ -8,7 +8,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 
 ## Branding and installable app
 
-- A new transparent HMS emblem represents a protective roof, a person, a heart and open hands: safety, compassion and hospitality. The same background-free SVG is used throughout the site, as the favicon and as the PWA icon.
+- A new transparent HMS emblem represents a protective roof, a person, a heart and open hands: safety, compassion and hospitality. The exact same transparent `hms-logo.svg` asset is used for the landing-page logo, sidebar logo, workspace header, sign-in screen, browser favicon and PWA install icon. The favicon URL is cache-versioned so browsers fetch the current artwork.
 - `manifest.webmanifest` defines the installable HMS app identity and standalone display mode.
 - `sw.js` caches the static app shell and provides an offline fallback after the first successful load. The app requires HTTPS (for example, GitHub Pages) or localhost for service-worker installation.
 - The site always opens on the landing page, including after a browser refresh or a new visit. Refresh reloads the current document normally; it does not remember or force the workspace view.
