@@ -6,6 +6,13 @@ A standalone, responsive hospital workflow prototype delivered as a static websi
 
 Open `index.html` in a modern browser, or publish the repository with GitHub Pages. No build step, package installation, backend, database, or external service is required.
 
+## Branding and installable app
+
+- The original `hms-logo.svg` is used consistently in the sidebar, landing page, browser favicon and PWA manifest icon.
+- `manifest.webmanifest` defines the installable HMS app identity and standalone display mode.
+- `sw.js` caches the static app shell and provides an offline fallback after the first successful load. The app requires HTTPS (for example, GitHub Pages) or localhost for service-worker installation.
+- Open the landing page and choose **Open workspace** to enter the HMS modules. On supported browsers, **Install HMS** appears when the browser offers installation; otherwise use the browser menu to install or add it to the home screen.
+
 ## Storage
 
 All records are saved in this browser's `localStorage` under `hospital_hms_v1`. Records do not synchronize between devices or browser profiles. Use Settings & Backup to export or import a JSON backup. Each department also supports CSV export.
