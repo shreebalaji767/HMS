@@ -73,6 +73,15 @@ Older encrypted datasets are normalized with empty arrays for new modules on unl
 
 Do not treat these additions as production clinical security controls. Do not enter real patient-identifiable or sensitive clinical information until a properly secured, independently reviewed and legally compliant clinical system is in place.
 
+
+## Automated browser verification
+
+The `.github/workflows/browser-tests.yml` workflow runs a headless Chromium smoke suite on pushes and pull requests targeting `main`. Playwright is installed temporarily inside the GitHub Actions runner for testing only; it is not a runtime dependency and does not change the static deployment.
+
+The browser suite covers landing-page and logo navigation, encrypted LocalStorage and automatic backup envelopes, Mock API resource CRUD, legacy schema normalization, all 17 patient/staff/advanced record workflows, global search, analytics, custom reports, reminders, audit history, local role restrictions, certificate and report print templates, the six browser security self-checks, backup integrity/tamper rejection/recovery, encrypted backup export/import, passphrase unlock after reload, responsive mobile navigation and offline PWA reload.
+
+The suite is a functional smoke test, not clinical validation, penetration testing, an independent cryptographic audit or proof of regulatory compliance. It uses synthetic test records only.
+
 ## Important safety notice
 
 This is a local static prototype with an in-browser Mock API, not a production clinical information system. Although local records are encrypted at rest, this static prototype does not provide secure multi-user permissions, tamper-evident centralized audit controls, off-device disaster recovery or server-side access control. Decrypted records exist in browser memory while unlocked. A lost passphrase cannot be recovered. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
@@ -150,6 +159,6 @@ Financial summaries are based only on entries recorded in this browser. “Net r
 - **Automatic idle lock:** the unlocked workspace locks after 10 minutes without pointer, keyboard, touch or scroll activity. Interacting with the page resets the inactivity timer.
 - **Passphrase rotation:** Settings supports changing the encryption passphrase after verifying the current passphrase against the stored AES-GCM envelope. Existing records are re-encrypted with a fresh random salt; failed saves retain the previous active key and salt.
 - **Encrypted-storage integrity check:** Settings can derive a verification key from the entered passphrase, authenticate/decrypt the stored envelope and validate module arrays and record identifiers without changing the dataset.
-- **Cache refresh:** the service-worker static cache is versioned to v12 so installed clients fetch the updated application shell.
+- **Cache refresh:** the service-worker static cache is versioned to v14 so installed clients fetch the updated application shell.
 
 The integrity check validates encryption authentication and basic dataset structure; it is not a complete restore drill or an independent backup. Test restores in a separate browser profile using a copied backup before relying on it. A browser-local static app cannot provide reliable multi-user identity, server-enforced permissions, tamper-evident audit logging, remote revocation or centralized disaster recovery. Keep backups in a separate secure location and never lose the passphrase.
