@@ -20,6 +20,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 All records are saved in this browser's `localStorage` under `hospital_hms_v1`, encrypted at rest with AES-256-GCM. A PBKDF2-SHA-256 key is derived from a passphrase on each unlock; the passphrase is never stored. Existing plaintext local records are migrated to encrypted storage when a passphrase is first created. Records do not synchronize between devices or browser profiles. JSON exports and CSV exports are plaintext files: store them securely and delete them when no longer needed.
 
 ## Modules
+- Supplier registry, purchase records, batch-level stock receiving and six-month financial analytics
 - Laboratory sample and result tracking, batch-level inventory, operating expenses and daily cash closing
 
 - Patient registry with generated UHIDs and a unified patient chart
@@ -98,3 +99,14 @@ Older encrypted local datasets and older encrypted full backups are normalized w
 - **Backup compatibility:** older encrypted datasets and backups are normalized with empty arrays for new operational modules.
 
 Cash reconciliation is based on payment amounts recorded against the bill date and expenses recorded against their expense date. It is a local operational aid, not a bank integration or accounting ledger. The app remains static and browser-local.
+
+
+## Phase 3 finance and procurement
+
+- **Supplier registry:** supplier contact details, GSTIN/tax ID, address and payment terms.
+- **Purchase records:** capture supplier invoice, item, SKU, batch, quantity, unit cost, line total and expiry.
+- **Stock receiving:** pending purchase lines can be received once. Receiving creates or increments the matching inventory item/SKU/batch record and marks the purchase as received.
+- **Financial analytics:** six-month month-by-month billed, collected, expense, received-purchase and net-recorded summaries; expense-category totals; operational record counts.
+- **Backup compatibility:** supplier and purchase modules are initialized as empty arrays when opening older encrypted backups.
+
+Financial summaries are based only on entries recorded in this browser. “Net recorded” is collections less recorded expenses and received purchases; it is not audited profit, cash flow accounting, or a tax statement. Purchase receiving updates stock in the local inventory register; it does not create a supplier payment or bank transaction.
