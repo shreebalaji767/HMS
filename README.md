@@ -62,7 +62,7 @@ The interface uses a responsive layout and a 60-30-10 palette: light neutral sur
 - A 256-bit key is derived from the user's passphrase using PBKDF2-SHA-256 and a per-installation random salt (310,000 iterations).
 - The passphrase is not written to LocalStorage. The app asks for it again on each page load and can be locked from the workspace.
 - Existing unencrypted local data is read only for the one-time migration and is encrypted when the user creates a passphrase.
-- Use a strong, unique passphrase and keep it safe. HMS cannot recover it. Exported JSON/CSV files are not encrypted by this browser-storage feature.
+- Use a strong, unique passphrase and keep it safe. HMS cannot recover it. Full backups and module data exports are separately encrypted as `.hmsx` files.
 - Web Crypto requires HTTPS or localhost. This is still a local static prototype, not a production-ready clinical system.
 
 
@@ -73,3 +73,15 @@ The interface uses a responsive layout and a 60-30-10 palette: light neutral sur
 - Import accepts encrypted full-backup `.hmsx` files and prompts for the export passphrase. It replaces the current local dataset after validation and confirmation.
 - A per-module encrypted CSV export is a protected extract, not a full restorable backup.
 - Never share the passphrase with the backup file.
+
+
+## Phase 1 workflow features
+
+- **Patient clinical timeline:** the patient chart combines dated appointments, OPD encounters, admissions, vitals, discharge summaries, prescriptions, laboratory, radiology, pharmacy and billing entries.
+- **Vitals registry:** record blood pressure, pulse, temperature, SpO₂, respiratory rate, weight, height and observation notes against a patient UHID.
+- **Patient queue:** today's appointment queue supports status progression through Scheduled, Arrived, Waiting, Called, In consultation and Completed.
+- **Appointment calendar:** monthly calendar view shows daily appointment counts; selecting a date starts a new appointment with that date prefilled.
+- **Discharge summaries:** structured diagnosis, treatment, discharge condition, medications, advice, follow-up and consultant fields, linked to a patient and optional admission reference.
+- **Print documents:** print-friendly patient chart and discharge summary layouts with signature areas.
+
+Older encrypted local datasets and older encrypted full backups are normalized with empty arrays for the newly added modules during unlock/import. The application remains static and browser-local; these additions do not provide multi-user synchronization or production clinical access controls.
