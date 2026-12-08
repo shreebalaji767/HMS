@@ -1,5 +1,5 @@
-const CACHE_NAME = "hms-static-v1";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./hms-logo.svg"];
+const CACHE_NAME = "hms-static-v2";
+const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./hms-logo.svg"].map(path => new URL(path, self.registration.scope).href);
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -29,7 +29,7 @@ self.addEventListener("fetch", event => {
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match("./index.html")))
+        .catch(async () => (await caches.match(request)) || (await caches.match(new URL("./index.html", self.registration.scope).href)))
     );
     return;
   }
