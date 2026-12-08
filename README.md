@@ -11,7 +11,9 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 - The original `hms-logo.svg` is used consistently in the sidebar, landing page, browser favicon and PWA manifest icon.
 - `manifest.webmanifest` defines the installable HMS app identity and standalone display mode.
 - `sw.js` caches the static app shell and provides an offline fallback after the first successful load. The app requires HTTPS (for example, GitHub Pages) or localhost for service-worker installation.
-- Open the landing page and choose **Open workspace** to enter the HMS modules. On supported browsers, **Install HMS** appears when the browser offers installation; otherwise use the browser menu to install or add it to the home screen.
+- The site always opens on the landing page, including after a browser refresh or a new visit. Refresh reloads the current document normally; it does not remember or force the workspace view.
+- Choose **Open workspace** to enter the HMS modules. Clicking the HMS logo in the workspace (sidebar or top bar) returns to the landing page. The HMS logo on the landing page also links back to the landing page.
+- On supported browsers, **Install HMS** appears when the browser offers installation; otherwise use the browser menu to install or add it to the home screen.
 
 ## Storage
 
