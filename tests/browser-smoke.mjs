@@ -80,6 +80,11 @@ try {
   assert.equal(migration,true,'Legacy dataset normalization should add all new module arrays');
   const apiCrud=await page.evaluate(async()=>{const c=await HMSMockAPI.request('POST','/api/equipment',{id:'API-TEST-1',name:'API Test'});const g=await HMSMockAPI.request('GET','/api/equipment/API-TEST-1');const u=await HMSMockAPI.request('PUT','/api/equipment/API-TEST-1',{name:'API Updated'});const d=await HMSMockAPI.request('DELETE','/api/equipment/API-TEST-1');return [c.status,g.status,u.status,d.status]});
   assert.deepEqual(apiCrud,[201,200,200,200],'Mock API record CRUD routes should work');
+  const validation=await page.evaluate(()=>{const d=HMSApp.normalizeData({patients:[{id:'PAT-1'}]});HMSApp.validateBackupData(d);d.patients.push({id:'PAT-1'});let duplicate=false;try{HMSApp.validateBackupData(d)}catch{duplicate=true}const missing=HMSApp.normalizeData({patients:[{name:'No ID'}]});let missingId=false;try{HMSApp.validateBackupData(missing)}catch{missingId=true}return {duplicate,missingId}});
+  assert.deepEqual(validation,{duplicate:true,missingId:true},'Backup validation must reject duplicate and missing record IDs');
+  const integrity=await page.evaluate(()=>HMSAdvanced.inspectIntegrity({patients:[{id:'PAT-1'}],appointments:[{id:'APT-1',patientId:'MISSING-PATIENT'}]}));
+  assert.equal(integrity.errors.length,0,'Integrity scanner should distinguish relationship warnings from structural errors');
+  assert.equal(integrity.warnings.length,1,'Integrity scanner should identify an orphaned patient reference');
 
   await createRecord('staff', false);
   const advancedModules = ['nursing','emergency','ot','maternity','vaccinations','birthDeath','housekeeping','maintenance','ambulance','diet','attendance','equipment','users','reminders','certificates'];
@@ -163,8 +168,13 @@ try {
   assert.deepEqual(importDialogs,['prompt','confirm'],'Encrypted backup import must request its passphrase and confirmation');
   await openModule('patients',false);
   assert.ok((await page.locator('#content').innerText()).includes('Browser Test patients'),'Encrypted backup import should restore patient records');
+  await openModule('dataHealth',true);
+  assert.ok((await page.locator('#content').innerText()).includes('Data integrity'),'Data integrity workspace should render');
   await openModule('security',true);
   await page.locator('#roleSelect').selectOption('Nurse');
+  await page.evaluate(async()=>{await HMSApp.save()});
+  const roleAudit=await page.evaluate(()=>HMSApp.store.auditLogs.some(x=>x.action==='role-switch'));
+  assert.equal(roleAudit,true,'Role changes should be recorded in the local audit history');
   await page.locator('#content h1').filter({hasText:'Hospital overview'}).waitFor();
   await page.locator('#advancedNav button[data-page="ot"]').click();
   assert.ok((await page.locator('#content h1').innerText()).includes('Hospital overview'), 'The Nurse workflow must not open OT management');
