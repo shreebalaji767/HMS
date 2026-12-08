@@ -8,7 +8,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 
 ## Branding and installable app
 
-- The original `hms-logo.svg` is used in the app and as the scalable favicon. The page declares the SVG directly so project-site deployments resolve it relative to the published app path.
+- A new transparent HMS emblem represents a protective roof, a person, a heart and open hands: safety, compassion and hospitality. The same background-free SVG is used throughout the site, as the favicon and as the PWA icon.
 - `manifest.webmanifest` defines the installable HMS app identity and standalone display mode.
 - `sw.js` caches the static app shell and provides an offline fallback after the first successful load. The app requires HTTPS (for example, GitHub Pages) or localhost for service-worker installation.
 - The site always opens on the landing page, including after a browser refresh or a new visit. Refresh reloads the current document normally; it does not remember or force the workspace view.
@@ -17,7 +17,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 
 ## Storage
 
-All records are saved in this browser's `localStorage` under `hospital_hms_v1`. Records do not synchronize between devices or browser profiles. Use Settings & Backup to export or import a JSON backup. Each department also supports CSV export.
+All records are saved in this browser's `localStorage` under `hospital_hms_v1`, encrypted at rest with AES-256-GCM. A PBKDF2-SHA-256 key is derived from a passphrase on each unlock; the passphrase is never stored. Existing plaintext local records are migrated to encrypted storage when a passphrase is first created. Records do not synchronize between devices or browser profiles. JSON exports and CSV exports are plaintext files: store them securely and delete them when no longer needed.
 
 ## Modules
 
@@ -40,7 +40,7 @@ All records are saved in this browser's `localStorage` under `hospital_hms_v1`. 
 
 ## Important safety notice
 
-This is a local static prototype, not a production clinical information system. LocalStorage is not encrypted by default, does not provide secure multi-user permissions, and can be cleared by the browser or device. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
+This is a local static prototype, not a production clinical information system. Although local records are encrypted at rest, this static prototype does not provide secure multi-user permissions, centralized audit controls, secure backups or server-side access control. Decrypted records exist in browser memory while unlocked. A lost passphrase cannot be recovered. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
 
 ## Design
 
@@ -54,3 +54,13 @@ The interface uses a responsive layout and a 60-30-10 palette: light neutral sur
 - JSON backups include a version and timezone marker; imports validate module arrays, record shapes and duplicate IDs before replacing local data.
 - CSV exports neutralize spreadsheet formula prefixes in exported values.
 - HMS remains a static, browser-local prototype. Do not enter real patient-identifiable or sensitive clinical data.
+
+
+## Local encryption
+
+- Browser storage uses Web Crypto AES-256-GCM with a fresh 96-bit IV for each save.
+- A 256-bit key is derived from the user's passphrase using PBKDF2-SHA-256 and a per-installation random salt (310,000 iterations).
+- The passphrase is not written to LocalStorage. The app asks for it again on each page load and can be locked from the workspace.
+- Existing unencrypted local data is read only for the one-time migration and is encrypted when the user creates a passphrase.
+- Use a strong, unique passphrase and keep it safe. HMS cannot recover it. Exported JSON/CSV files are not encrypted by this browser-storage feature.
+- Web Crypto requires HTTPS or localhost. This is still a local static prototype, not a production-ready clinical system.
