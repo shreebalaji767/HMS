@@ -163,7 +163,6 @@ function validateRecord(k,d,editingId){
  if(['expenses','cashClosings'].includes(k)&&[d.amount,d.openingCash,d.countedCash].some(v=>v!==undefined&&Number(v)<0))return 'Amounts cannot be negative.';
  if(k==='admissions'&&d.status==='Admitted'&&d.bed){const occupied=store.admissions.some(x=>x.id!==editingId&&x.status==='Admitted'&&String(x.ward||'').toLowerCase()===String(d.ward||'').toLowerCase()&&String(x.bed||'').toLowerCase()===String(d.bed).toLowerCase());if(occupied)return 'This bed is already assigned to an admitted patient.'}
  if(k==='inventory'&&d.expiry&&d.expiry<today())return 'Expiry date is in the past. Check the date before saving.';
- if(['expenses','cashClosings'].includes(k)&&Number(d.amount??d.openingCash??d.countedCash)<0)return 'Amounts cannot be negative.';
  if(k==='cashClosings'){const existing=store.cashClosings.find(x=>x.date===d.date&&x.id!==editingId);if(existing)return 'A cash closing already exists for this date. Edit the existing closing instead.'}
  return '';
 }
