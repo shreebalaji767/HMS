@@ -4,7 +4,7 @@ A standalone, responsive hospital workflow prototype delivered as a static websi
 
 ## Run
 
-Open `index.html` in a modern browser, or publish the repository with GitHub Pages. No build step, package installation, real backend, database, or external service is required. The browser loads `mock-api.js` as a local JavaScript file.
+Open `index.html` in a modern browser, or publish the repository with GitHub Pages. No build step, package installation, real backend, database, or external service is required. The browser loads `mock-api.js` and `advanced-features.js` as local JavaScript files.
 
 ## Branding and installable app
 
@@ -65,6 +65,7 @@ Older encrypted datasets are normalized with empty arrays for new modules on unl
 - Role selection applies client-side navigation and workflow restrictions. It is a convenience control, **not authentication or a security boundary**; a person with browser access can bypass it.
 - Audit entries record local create, update, delete and restore events. They are stored in the same encrypted editable dataset and are **not tamper-evident**.
 - An automatic daily AES-GCM encrypted snapshot with a SHA-256 integrity digest is stored in a separate LocalStorage key. Settings supports integrity verification and recovery from that latest snapshot.
+- A browser-local security self-test checks Web Crypto availability, AES-GCM round-trip and tamper rejection, Mock API health, dataset validation and LocalStorage read/write.
 - Automatic snapshots remain on the same device/browser profile. They do not protect against device loss, browser profile deletion, storage corruption or ransomware. Download encrypted backups and store copies separately.
 - In-app reminders are evaluated while HMS is open. Browser notifications require permission and may not run while the app is closed or suspended.
 - Custom reports and certificates use browser printing; choose **Save as PDF**. No PDF service or paid library is used.
