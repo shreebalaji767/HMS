@@ -157,7 +157,7 @@ async function exportCsv(k){
   const keys=Array.from(new Set(rows.flatMap(x=>Object.keys(x))));
   const safe=v=>{const text=String(v??'');return /^[\\s]*[=+@\\-]/.test(text)?"'"+text:text};const quote=v=>'"'+safe(v).replace(/"/g,'""')+'"';
   const csv=[keys.map(quote).join(','),...rows.map(x=>keys.map(key=>quote(x[key])).join(','))].join('\\r\\n');
-  await downloadEncryptedExport('csv','\\ufeff'+csv,'hms-'+k+'-'+today()+'.hmsx');
+  await downloadEncryptedExport('csv',JSON.stringify('\\ufeff'+csv),'hms-'+k+'-'+today()+'.hmsx');
 }
 
 function render(){document.getElementById('crumb').textContent='/ '+(labels[page]||page);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const c=document.getElementById('content');c.innerHTML=page==='dashboard'?dashboard():page==='reports'?reports():page==='settings'?settings():modulePage(page);document.getElementById('sidebar').classList.remove('open');}
