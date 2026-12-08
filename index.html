@@ -105,7 +105,7 @@ async function changePassphrase(){
   const nextSalt=crypto.getRandomValues(new Uint8Array(16));
   encryptionKey=await deriveEncryptionKey(next,nextSalt);activeSalt=nextSalt;
   if(!(await save())){encryptionKey=previousKey;activeSalt=previousSalt;throw Error('Could not save re-encrypted data. The previous passphrase remains active.')}
-  toast('Passphrase changed. Use the new passphrase for future backups.');
+  toast('Passphrase changed. Use the new passphrase for future backups.');if(window.HMSAdvanced)await window.HMSAdvanced.autoBackup(store,true);
  }catch(e){alert('Passphrase not changed: '+(e.message||'Verification failed.'))}
 }
 async function verifyEncryptedStorage(){
@@ -272,7 +272,7 @@ function importData(){
   if(parsed.app!=='HMS')throw Error('This backup belongs to another application.');
   const data=normalizeData(parsed.data),keys=validateBackupData(data);
   if(!confirm('Import '+keys.reduce((n,k)=>n+data[k].length,0)+' records? This replaces the current local dataset.'))return;
-  const previous=store;store=Object.fromEntries(keys.map(k=>[k,data[k]]));if(!(await save())){store=previous;return;}render();toast('Encrypted backup imported successfully');
+  const previous=store;store=Object.fromEntries(keys.map(k=>[k,data[k]]));if(!(await save())){store=previous;return;}if(window.HMSAdvanced)await window.HMSAdvanced.autoBackup(store,true);render();toast('Encrypted backup imported successfully');
  }catch(error){alert('Backup not imported: '+(error.message||'Invalid HMS backup file'));}};reader.onerror=()=>alert('Could not read the selected backup file.');reader.readAsText(file)};inp.click()
 }
 function act(a){const p=a.split(':');if(p[0]==='chart'){showPatientChart(p.slice(1).join(':'));return}else if(p[0]==='linked'){const pid=p[1],target=p[2];closeChart();pendingPatientId=pid;openForm(target);return}else if(p[0]==='csv'){exportCsv(p[1]);return}else if(p[0]==='page'){page=p[1];searchTerm='';render()}else if(p[0]==='add')openForm(p[1]);else if(p[0]==='edit')openForm(p[1],p.slice(2).join(':'));else if(p[0]==='delete'){const k=p[1],id=p.slice(2).join(':');if(confirm('Delete this record? Related records may still refer to it.')){const deleted=store[k].find(x=>x.id===id);store[k]=store[k].filter(x=>x.id!==id);window.HMSAdvanced?.audit('delete',k,deleted||{id});save();render();toast('Record deleted')}}else if(p[0]==='queue'){const row=store[p[1]]?.find(x=>x.id===p[2]);if(row){row.status=p[3];save();render();toast('Queue status updated')}}else if(p[0]==='calendar'){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+Number(p[1]),1);render()}else if(p[0]==='calendarDay'){pendingAppointmentDate=p[1];openForm('appointments')}else if(p[0]==='printDischarge')printDischarge(p[1]);else if(p[0]==='printPatient')printPatientChart(p[1]);else if(p[0]==='printCash')printCashClosing(p[1]);else if(p[0]==='receivePurchase')receivePurchase(p[1]);else if(a==='export')exportData();else if(a==='import')importData();else if(a==='lock')lockWorkspace();else if(a==='changePassphrase')changePassphrase();else if(a==='verifyStorage')verifyEncryptedStorage();else if(a==='reset'){if(confirm('This will permanently clear every record stored by HMS in this browser. Continue?')){store=structuredClone(defaults);save();render();toast('Local records cleared')}}else if(a==='print')window.print()}
