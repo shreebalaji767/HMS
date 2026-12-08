@@ -25,7 +25,7 @@ async function createRecord(key, advanced = true) {
   const n = await fields.count();
   for (let i=0;i<n;i++) {
     const field=fields.nth(i);
-    if (!(await field.getAttribute('required'))) continue;
+    if (!(await field.evaluate(el=>el.required))) continue;
     const tag=await field.evaluate(el=>el.tagName.toLowerCase());
     const type=await field.getAttribute('type') || '';
     if(tag==='select') {
