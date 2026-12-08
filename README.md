@@ -1,4 +1,4 @@
-# Hospital Management System
+# HMS — Clinical Operations
 
 A standalone, responsive hospital workflow prototype delivered as a static website.
 
