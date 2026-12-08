@@ -268,7 +268,7 @@ function importData(){
   const envelope=JSON.parse(reader.result);if(envelope.app!=='HMS'||envelope.format!=='HMS-ENCRYPTED-EXPORT'||envelope.payloadType!=='backup')throw Error('Select a valid encrypted HMS backup (.hmsx).');
   const pass=prompt('Enter the passphrase used when this HMS backup was created.');if(pass===null)return;if(!pass)throw Error('A passphrase is required.');
   const key=await deriveEncryptionKey(pass,base64ToBytes(envelope.salt));let parsed;
-  try{parsed=JSON.parse(await decryptEnvelope(envelope,key));}catch(e){throw Error(e.name==='OperationError'?'Incorrect passphrase or damaged encrypted backup.':e.message)}
+  try{parsed=await decryptEnvelope(envelope,key);}catch(e){throw Error(e.name==='OperationError'?'Incorrect passphrase or damaged encrypted backup.':e.message)}
   if(parsed.app!=='HMS')throw Error('This backup belongs to another application.');
   const data=normalizeData(parsed.data),keys=validateBackupData(data);
   if(!confirm('Import '+keys.reduce((n,k)=>n+data[k].length,0)+' records? This replaces the current local dataset.'))return;
