@@ -163,6 +163,7 @@ try {
   assert.deepEqual(importDialogs,['prompt','confirm'],'Encrypted backup import must request its passphrase and confirmation');
   await openModule('patients',false);
   assert.ok((await page.locator('#content').innerText()).includes('Browser Test patients'),'Encrypted backup import should restore patient records');
+  await openModule('security',true);
   await page.locator('#roleSelect').selectOption('Nurse');
   await page.locator('#content h1').filter({hasText:'Hospital overview'}).waitFor();
   await page.locator('#advancedNav button[data-page="ot"]').click();
