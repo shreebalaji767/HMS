@@ -9,7 +9,7 @@
     'patients', 'appointments', 'visits', 'admissions', 'staff',
     'prescriptions', 'lab', 'radiology', 'pharmacy', 'billing',
     'inventory', 'insurance', 'vitals', 'discharges', 'expenses',
-    'cashClosings', 'suppliers', 'purchases'
+    'cashClosings', 'suppliers', 'purchases', 'nursing', 'emergency', 'ot', 'maternity', 'vaccinations', 'birthDeath', 'housekeeping', 'maintenance', 'ambulance', 'diet', 'attendance', 'equipment', 'users', 'reminders', 'certificates', 'auditLogs'
   ];
   const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
   const database = Object.fromEntries(MODULES.map(name => [name, []]));
