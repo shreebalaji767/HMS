@@ -1,4 +1,4 @@
-# Balaji HMS
+# Hospital Management System
 
 A standalone, responsive Hospital Management System prototype built as a static website.
 
@@ -8,7 +8,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 
 ## Storage model
 
-All records are stored in the browser's `localStorage` under `balaji_hms_v1`. Data is local to the browser profile and device. It does not synchronize across users or computers. Use **Settings & Backup** to export or import a JSON backup.
+All records are stored in the browser's `localStorage` under `hospital_hms_v1`. Data is local to the browser profile and device. It does not synchronize across users or computers. Use **Settings & Backup** to export or import a JSON backup.
 
 ## Included modules
 
