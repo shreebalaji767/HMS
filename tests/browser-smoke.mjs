@@ -165,7 +165,7 @@ try {
   await page.locator('#sidebarHomeLogo').click();
   assert.equal(await page.locator('#landing').isVisible(), true, 'Logo should return to landing page');
   await page.locator('#launchWorkspace').click();
-  await page.locator('#authOverlay[hidden]').waitFor();
+  await page.locator('#authOverlay').waitFor({state:'hidden',timeout:30000});
   await page.setViewportSize({width:390,height:844});
   await openModule('emergency');
   assert.ok(await page.locator('#content h1').isVisible(), 'Advanced module should render on mobile viewport');
