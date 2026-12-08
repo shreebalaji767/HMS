@@ -133,6 +133,11 @@ try {
   await page.locator('[data-adv-action="verifyBackup"]').click();
   await page.waitForTimeout(500);
   assert.ok(dialogMessage.includes('Backup verified'), 'Backup integrity verification should succeed');
+  const originalBackup=await page.evaluate(()=>localStorage.getItem('hospital_hms_auto_backup_v1'));
+  await page.evaluate(()=>{const x=JSON.parse(localStorage.getItem('hospital_hms_auto_backup_v1'));x.envelope.digest='0'.repeat(64);localStorage.setItem('hospital_hms_auto_backup_v1',JSON.stringify(x))});
+  const modifiedBackupRejected=await page.evaluate(async()=>{try{await window.HMSAdvanced.verifyBackup();return false}catch{return true}});
+  assert.equal(modifiedBackupRejected,true,'Integrity verification should reject a changed checksum');
+  await page.evaluate(raw=>localStorage.setItem('hospital_hms_auto_backup_v1',raw),originalBackup);
 
   let confirmSeen=false;
   page.once('dialog', async dialog=>{confirmSeen=dialog.type()==='confirm';await dialog.accept()});
