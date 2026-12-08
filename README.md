@@ -64,3 +64,12 @@ The interface uses a responsive layout and a 60-30-10 palette: light neutral sur
 - Existing unencrypted local data is read only for the one-time migration and is encrypted when the user creates a passphrase.
 - Use a strong, unique passphrase and keep it safe. HMS cannot recover it. Exported JSON/CSV files are not encrypted by this browser-storage feature.
 - Web Crypto requires HTTPS or localhost. This is still a local static prototype, not a production-ready clinical system.
+
+
+## Encrypted downloads
+
+- Full backups and per-module CSV data exports are encrypted before download using AES-256-GCM.
+- Downloads use the `.hmsx` extension and require the HMS passphrase to decrypt.
+- Import accepts encrypted full-backup `.hmsx` files and prompts for the export passphrase. It replaces the current local dataset after validation and confirmation.
+- A per-module encrypted CSV export is a protected extract, not a full restorable backup.
+- Never share the passphrase with the backup file.
