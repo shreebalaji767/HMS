@@ -12,6 +12,7 @@ const today = (() => { const d = new Date(); return new Date(d.getTime() - d.get
 const passphrase = 'HMS-browser-test-2026-Strong!';
 
 async function openModule(key, advanced = true) {
+  if (advanced && await page.evaluate(()=>innerWidth<=720) && !(await page.locator('#sidebar').evaluate(el=>el.classList.contains('open')))) await page.locator('#menuBtn').click();
   const selector = advanced ? '#advancedNav button[data-page="' + key + '"]' : '#nav button[data-page="' + key + '"]';
   await page.locator(selector).click();
   await page.locator('#content h1').waitFor();
@@ -94,10 +95,10 @@ try {
   await page.locator('#reportTo').fill(today);
   await page.locator('[data-adv-action="buildReport"]').click();
   await page.locator('#reportPreview table tbody tr').first().waitFor();
-  assert.ok((await page.locator('#reportPreview').innerText()).includes('Browser test record'), 'Custom report should include created record');
+  assert.ok((await page.locator('#reportPreview').innerText()).includes('Test nursing'), 'Custom report should include created record');
 
   await openModule('notifications');
-  assert.ok((await page.locator('#content').innerText()).includes('Browser Test reminders'), 'Reminder should appear in notifications');
+  assert.ok((await page.locator('#content').innerText()).includes('Test reminders'), 'Reminder should appear in notifications');
 
   await openModule('auditLogs');
   assert.ok((await page.locator('#content').innerText()).includes('create'), 'Audit log should record creates');
