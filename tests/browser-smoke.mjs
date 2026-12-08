@@ -80,6 +80,7 @@ try {
   await createRecord('staff', false);
   const advancedModules = ['nursing','emergency','ot','maternity','vaccinations','birthDeath','housekeeping','maintenance','ambulance','diet','attendance','equipment','users','reminders','certificates'];
   for (const key of advancedModules) await createRecord(key, true);
+  await page.evaluate(async()=>{await window.HMSApp.save()});
 
   await openModule('globalSearch');
   await page.locator('#advQuery').fill('Browser Test patients');
@@ -131,6 +132,8 @@ try {
   await page.locator('#authOverlay[hidden]').waitFor({timeout:30000});
   await openModule('patients', false);
   assert.ok((await page.locator('#content').innerText()).includes('Browser Test patients'), 'Encrypted data must persist across reload');
+  await openModule('nursing', true);
+  assert.ok((await page.locator('#content').innerText()).includes('Test nursing'), 'Recovered nursing records must persist after reload');
 
   await page.locator('#sidebarHomeLogo').click();
   assert.equal(await page.locator('#landing').isVisible(), true, 'Logo should return to landing page');
