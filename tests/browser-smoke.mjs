@@ -135,6 +135,10 @@ try {
   await page.locator('[data-adv-action="recoverBackup"]').click();
   await page.waitForTimeout(700);
   assert.ok(confirmSeen, 'Recovery should require explicit confirmation');
+  await page.locator('#roleSelect').selectOption('Nurse');
+  await page.locator('#content h1').filter({hasText:'Hospital overview'}).waitFor();
+  await page.locator('#advancedNav button[data-page="ot"]').click();
+  assert.ok((await page.locator('#content h1').innerText()).includes('Hospital overview'), 'The Nurse workflow must not open OT management');
 
   await page.reload({waitUntil:'networkidle'});
   await page.locator('#authTitle').waitFor();
