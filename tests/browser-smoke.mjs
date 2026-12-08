@@ -97,6 +97,12 @@ try {
   await page.locator('[data-adv-action="buildReport"]').click();
   await page.locator('#reportPreview table tbody tr').first().waitFor();
   assert.ok((await page.locator('#reportPreview').innerText()).includes('Test nursing'), 'Custom report should include created record');
+  const reportPopupPromise=page.waitForEvent('popup');
+  await page.locator('[data-adv-action="printReport"]').click();
+  const reportPopup=await reportPopupPromise;
+  await reportPopup.waitForLoadState();
+  assert.ok((await reportPopup.locator('body').innerText()).includes('Nursing management'), 'Report print template should render');
+  await reportPopup.close();
 
   await openModule('notifications');
   assert.ok((await page.locator('#content').innerText()).includes('Test reminders'), 'Reminder should appear in notifications');
