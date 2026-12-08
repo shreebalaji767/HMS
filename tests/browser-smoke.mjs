@@ -125,7 +125,8 @@ try {
   await page.locator('[data-adv-action="runSecurityTests"]').click();
   const popup=await popupPromise;
   await popup.waitForLoadState();
-  assert.ok((await popup.locator('body').innerText()).includes('5/5 checks passed'), 'Security self-tests should all pass');
+  const securityReport=await popup.locator('body').innerText();
+  assert.ok(securityReport.includes('5/5 checks passed'), 'Security self-tests should all pass. Report: '+securityReport);
   await popup.close();
 
   let dialogMessage='';
