@@ -8,7 +8,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 
 ## Branding and installable app
 
-- The original `hms-logo.svg` is used consistently in the sidebar, landing page, browser favicon and PWA manifest icon.
+- The original `hms-logo.svg` is used in the app and as the scalable favicon. A matching root-level `favicon.ico` is also provided for browsers and tools that request the conventional `/favicon.ico` path.
 - `manifest.webmanifest` defines the installable HMS app identity and standalone display mode.
 - `sw.js` caches the static app shell and provides an offline fallback after the first successful load. The app requires HTTPS (for example, GitHub Pages) or localhost for service-worker installation.
 - The site always opens on the landing page, including after a browser refresh or a new visit. Refresh reloads the current document normally; it does not remember or force the workspace view.
