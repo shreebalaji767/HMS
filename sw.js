@@ -1,5 +1,5 @@
-const CACHE_NAME = "hms-static-v3";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./hms-logo.svg", "./favicon.ico"]
+const CACHE_NAME = "hms-static-v4";
+const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./hms-logo.svg"]
   .map(path => new URL(path, self.registration.scope).href);
 
 self.addEventListener("install", event => {
