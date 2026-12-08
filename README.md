@@ -4,7 +4,7 @@ A standalone, responsive hospital workflow prototype delivered as a static websi
 
 ## Run
 
-Open `index.html` in a modern browser, or publish the repository with GitHub Pages. No build step, package installation, backend, database, or external service is required.
+Open `index.html` in a modern browser, or publish the repository with GitHub Pages. No build step, package installation, real backend, database, or external service is required. The browser loads `mock-api.js` as a local JavaScript file.
 
 ## Branding and installable app
 
@@ -23,7 +23,7 @@ All records are saved in this browser's `localStorage` under `hospital_hms_v1`, 
 
 - `mock-api.js` provides an in-browser REST-style API simulator. The HMS save pipeline writes the complete validated application dataset through `PUT /api/data` before the encrypted LocalStorage envelope is updated.
 - Supported routes: `GET /api/health`, `GET /api/data`, `PUT /api/data`, `GET /api/:module`, `POST /api/:module`, `PUT /api/:module/:id`, and `DELETE /api/:module/:id`.
-- API calls return JSON-shaped responses and HTTP-like status codes. The API holds a cloned dataset in JavaScript memory for the current page session; after reload, HMS unlocks the existing encrypted LocalStorage data and rehydrates the mock API.
+- Example from the browser console: `await HMSMockAPI.request('GET', '/api/health')` or `await HMSMockAPI.request('GET', '/api/patients')`. API calls return JSON-shaped responses and HTTP-like status codes. The API holds a cloned dataset in JavaScript memory for the current page session; after reload, HMS unlocks the existing encrypted LocalStorage data and rehydrates the mock API.
 - This is a development/testing adapter only. It is not a network server, has no real HTTP listener, authentication, authorization, database or multi-device synchronization. Browser storage remains the persistent encrypted store.
 
 ## Modules
