@@ -66,7 +66,7 @@ try {
   await page.locator('#authPassword').fill(passphrase);
   await page.locator('#authConfirm').fill(passphrase);
   await page.locator('#authSubmit').click();
-  await page.locator('#authOverlay[hidden]').waitFor({timeout:30000});
+  await page.locator('#authOverlay').waitFor({state:'hidden',timeout:30000});
   assert.equal(await page.locator('#appShell.active').count(), 1, 'Workspace should unlock');
 
   await createRecord('patients', false);
@@ -129,7 +129,7 @@ try {
   assert.ok((await page.locator('#authTitle').innerText()).includes('Unlock'), 'Reload should require passphrase unlock');
   await page.locator('#authPassword').fill(passphrase);
   await page.locator('#authSubmit').click();
-  await page.locator('#authOverlay[hidden]').waitFor({timeout:30000});
+  await page.locator('#authOverlay').waitFor({state:'hidden',timeout:30000});
   await openModule('patients', false);
   assert.ok((await page.locator('#content').innerText()).includes('Browser Test patients'), 'Encrypted data must persist across reload');
   await openModule('nursing', true);
