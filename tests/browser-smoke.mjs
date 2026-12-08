@@ -126,7 +126,7 @@ try {
   const popup=await popupPromise;
   await popup.waitForLoadState();
   const securityReport=await popup.locator('body').innerText();
-  assert.ok(securityReport.includes('5/5 checks passed'), 'Security self-tests should all pass. Report: '+securityReport);
+  assert.ok(securityReport.includes('6/6 checks passed'), 'Security self-tests should all pass. Report: '+securityReport);
   await popup.close();
 
   let dialogMessage='';
