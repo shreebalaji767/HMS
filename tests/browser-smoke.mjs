@@ -80,6 +80,12 @@ try {
   await createRecord('staff', false);
   const advancedModules = ['nursing','emergency','ot','maternity','vaccinations','birthDeath','housekeeping','maintenance','ambulance','diet','attendance','equipment','users','reminders','certificates'];
   for (const key of advancedModules) await createRecord(key, true);
+  const certificatePopupPromise=page.waitForEvent('popup');
+  await page.locator('[data-adv-action^="printCertificate:"]').click();
+  const certificatePopup=await certificatePopupPromise;
+  await certificatePopup.waitForLoadState();
+  assert.ok((await certificatePopup.locator('body').innerText()).includes('MEDICAL CERTIFICATE'), 'Certificate print template should render');
+  await certificatePopup.close();
   await page.evaluate(async()=>{await window.HMSApp.save()});
 
   await openModule('globalSearch');
