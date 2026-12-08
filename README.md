@@ -17,7 +17,7 @@ Open `index.html` in a modern browser, or publish the repository with GitHub Pag
 
 ## Storage
 
-All records are saved in this browser's `localStorage` under `hospital_hms_v1`, encrypted at rest with AES-256-GCM. A PBKDF2-SHA-256 key is derived from a passphrase on each unlock; the passphrase is never stored. Existing plaintext local records are migrated to encrypted storage when a passphrase is first created. Records do not synchronize between devices or browser profiles. JSON exports and CSV exports are plaintext files: store them securely and delete them when no longer needed.
+All records are saved in this browser's `localStorage` under `hospital_hms_v1`, encrypted at rest with AES-256-GCM. A PBKDF2-SHA-256 key is derived from a passphrase on each unlock; the passphrase is never stored. Existing plaintext local records are migrated to encrypted storage when a passphrase is first created. Records do not synchronize between devices or browser profiles. Full backups and per-module CSV extracts are encrypted before download as `.hmsx` files. The passphrase is required to decrypt them and is never included in an export.
 
 ## Modules
 - Supplier registry, purchase records, batch-level stock receiving and six-month financial analytics
@@ -110,3 +110,13 @@ Cash reconciliation is based on payment amounts recorded against the bill date a
 - **Backup compatibility:** supplier and purchase modules are initialized as empty arrays when opening older encrypted backups.
 
 Financial summaries are based only on entries recorded in this browser. “Net recorded” is collections less recorded expenses and received purchases; it is not audited profit, cash flow accounting, or a tax statement. Purchase receiving updates stock in the local inventory register; it does not create a supplier payment or bank transaction.
+
+
+## Phase 4 security and data integrity
+
+- **Automatic idle lock:** the unlocked workspace locks after 10 minutes without pointer, keyboard, touch or scroll activity. Interacting with the page resets the inactivity timer.
+- **Passphrase rotation:** Settings supports changing the encryption passphrase after verifying the current passphrase against the stored AES-GCM envelope. Existing records are re-encrypted with a fresh random salt; failed saves retain the previous active key and salt.
+- **Encrypted-storage integrity check:** Settings can derive a verification key from the entered passphrase, authenticate/decrypt the stored envelope and validate module arrays and record identifiers without changing the dataset.
+- **Cache refresh:** the service-worker static cache is versioned to v10 so installed clients fetch the updated application shell.
+
+The integrity check validates encryption authentication and basic dataset structure; it is not a complete restore drill or an independent backup. Test restores in a separate browser profile using a copied backup before relying on it. A browser-local static app cannot provide reliable multi-user identity, server-enforced permissions, tamper-evident audit logging, remote revocation or centralized disaster recovery. Keep backups in a separate secure location and never lose the passphrase.
