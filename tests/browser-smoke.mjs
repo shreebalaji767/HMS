@@ -12,7 +12,7 @@ const today = (() => { const d = new Date(); return new Date(d.getTime() - d.get
 const passphrase = 'HMS-browser-test-2026-Strong!';
 
 async function openModule(key, advanced = true) {
-  if (advanced && await page.evaluate(()=>innerWidth<=720) && !(await page.locator('#sidebar').evaluate(el=>el.classList.contains('open')))) await page.locator('#menuBtn').click();
+  if (await page.evaluate(()=>innerWidth<=720) && !(await page.locator('#sidebar').evaluate(el=>el.classList.contains('open')))) await page.locator('#menuBtn').click();
   const selector = advanced ? '#advancedNav button[data-page="' + key + '"]' : '#nav button[data-page="' + key + '"]';
   await page.locator(selector).click();
   await page.locator('#content h1').waitFor();
