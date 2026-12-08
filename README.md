@@ -75,7 +75,7 @@ Do not treat these additions as production clinical security controls. Do not en
 
 ## Important safety notice
 
-This is a local static prototype with an in-browser Mock API, not a production clinical information system. Although local records are encrypted at rest, this static prototype does not provide secure multi-user permissions, centralized audit controls, secure backups or server-side access control. Decrypted records exist in browser memory while unlocked. A lost passphrase cannot be recovered. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
+This is a local static prototype with an in-browser Mock API, not a production clinical information system. Although local records are encrypted at rest, this static prototype does not provide secure multi-user permissions, tamper-evident centralized audit controls, off-device disaster recovery or server-side access control. Decrypted records exist in browser memory while unlocked. A lost passphrase cannot be recovered. Do not enter real patient-identifiable or sensitive clinical information. Production hospital use requires a secure backend, authentication and authorization, encryption, audit logging, tested backups, and legal/compliance review.
 
 ## Design
 
@@ -150,6 +150,6 @@ Financial summaries are based only on entries recorded in this browser. “Net r
 - **Automatic idle lock:** the unlocked workspace locks after 10 minutes without pointer, keyboard, touch or scroll activity. Interacting with the page resets the inactivity timer.
 - **Passphrase rotation:** Settings supports changing the encryption passphrase after verifying the current passphrase against the stored AES-GCM envelope. Existing records are re-encrypted with a fresh random salt; failed saves retain the previous active key and salt.
 - **Encrypted-storage integrity check:** Settings can derive a verification key from the entered passphrase, authenticate/decrypt the stored envelope and validate module arrays and record identifiers without changing the dataset.
-- **Cache refresh:** the service-worker static cache is versioned to v10 so installed clients fetch the updated application shell.
+- **Cache refresh:** the service-worker static cache is versioned to v12 so installed clients fetch the updated application shell.
 
 The integrity check validates encryption authentication and basic dataset structure; it is not a complete restore drill or an independent backup. Test restores in a separate browser profile using a copied backup before relying on it. A browser-local static app cannot provide reliable multi-user identity, server-enforced permissions, tamper-evident audit logging, remote revocation or centralized disaster recovery. Keep backups in a separate secure location and never lose the passphrase.
