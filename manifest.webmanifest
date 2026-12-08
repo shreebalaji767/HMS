@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "HMS — Clinical Operations",
+  "short_name": "HMS",
+  "description": "A focused workspace for hospital administration and clinical operations.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#142b45",
+  "icons": [
+    {
+      "src": "./hms-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
